@@ -9,6 +9,7 @@ import PanelGaleri from './PanelGaleri.vue'
 import PanelKuiz from './PanelKuiz.vue'
 import PaparanModul from './PaparanModul.vue'
 import PemisahPanel from './PemisahPanel.vue'
+import Ikon from './Ikon.vue'
 import { ADA_MODUL } from '../lib/util.ts'
 
 const props = defineProps<{ no: number }>()
@@ -44,9 +45,9 @@ if (pautan && kuiz.bab.SCENE_NAMES[pautan]) {
     <BarAtas @tukar="$emit('tukar', $event)" @modul="modul?.buka(no)" @mula-semula="modal = 'sahkan'" />
     <nav class="viewtabs" role="tablist" aria-label="Pilih paparan">
       <button role="tab" data-view="kuiz" :aria-selected="paparan === 'kuiz'" aria-controls="quiz" @click="S.view = 'kuiz'">
-        ✏️ Kuiz <span class="vt-badge">{{ bilBetul }}/{{ kuiz.bab.soalan.length }}</span>
+        <Ikon nama="soalan" />Kuiz <span class="vt-badge">{{ bilBetul }}/{{ kuiz.bab.soalan.length }}</span>
       </button>
-      <button role="tab" data-view="makmal" :aria-selected="paparan === 'makmal'" aria-controls="sim" @click="S.view = 'makmal'">🏛️ Galeri</button>
+      <button role="tab" data-view="makmal" :aria-selected="paparan === 'makmal'" aria-controls="sim" @click="S.view = 'makmal'"><Ikon nama="galeri" />Galeri</button>
     </nav>
     <main
       id="work" ref="work" class="work" :data-view="paparan"

@@ -81,7 +81,7 @@ export function useSuara(src: Sumber) {
     main.value = true; synth.cancel()
     const t = ++token, C = CERITA[src.aktiviti()], K = src.kapsyen
     if (C) {
-      const lama = K.value, buka = '👩‍🏫 ' + C.i
+      const lama = K.value, buka = C.i
       K.value = buka
       await cakap(C.i, t)
       if (K.value === buka) K.value = lama
@@ -99,7 +99,7 @@ export function useSuara(src: Sumber) {
       s = bersih(K.value, true)
       if (K.value === dulu || pernah.has(s)) break
     }
-    if (t === token && C?.e) { K.value = '👩‍🏫 ' + C.e; await cakap(C.e, t) }
+    if (t === token && C?.e) { K.value = C.e; await cakap(C.e, t) }
     if (t === token) henti()
   }
   function tukarSuara() {

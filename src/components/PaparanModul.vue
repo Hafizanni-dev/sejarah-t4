@@ -4,6 +4,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef } from 'vue'
 import { META } from '../data/meta.ts'
 import { baca, simpan } from '../lib/util.ts'
+import Ikon from './Ikon.vue'
 import LapisanJawapan from './LapisanJawapan.vue'
 
 interface Dokumen { id: string; cip: string; tajuk: string; nota: string; halaman: number[] }
@@ -105,12 +106,12 @@ defineExpose({ buka })
         <button class="tbtn" aria-label="Zum keluar" :disabled="!bil || zum <= 0" @click="tetapZum(-1)">−</button>
         <button class="tbtn" title="Klik untuk muat lebar" @click="tetapZum(2 - zum)">{{ ZUM[zum] * 100 }}%</button>
         <button class="tbtn" aria-label="Zum masuk" :disabled="!bil || zum >= ZUM.length - 1" @click="tetapZum(1)">+</button>
-        <button id="pdfAns" class="tbtn ans-btn" :aria-pressed="mod === 'all'" title="Tunjuk atau sembunyi SEMUA jawapan (merah) pada ruang kosong" @click="tetapMod(mod === 'all' ? 'off' : 'all')">✍️ Jawapan</button>
-        <button id="pdfOne" class="tbtn" :aria-pressed="mod === 'one'" title="Mod mengajar: hover soalan dan klik untuk tunjuk jawapan satu demi satu" @click="tetapMod(mod === 'one' ? 'off' : 'one')">👆 Satu-satu</button>
-        <button class="tbtn one-only" title="Tunjuk jawapan seterusnya (kekunci J)" @click="jawapanSeterusnya">▶ Seterusnya</button>
-        <button class="tbtn one-only" title="Sembunyi semula semua jawapan" aria-label="Sembunyi semula semua jawapan" @click="sembunyiSemua">↺</button>
+        <button id="pdfAns" class="tbtn ans-btn" :aria-pressed="mod === 'all'" title="Tunjuk atau sembunyi SEMUA jawapan (merah) pada ruang kosong" @click="tetapMod(mod === 'all' ? 'off' : 'all')"><Ikon nama="jawapan" />Jawapan</button>
+        <button id="pdfOne" class="tbtn" :aria-pressed="mod === 'one'" title="Mod mengajar: hover soalan dan klik untuk tunjuk jawapan satu demi satu" @click="tetapMod(mod === 'one' ? 'off' : 'one')"><Ikon nama="tunjuk" />Satu-satu</button>
+        <button class="tbtn one-only" title="Tunjuk jawapan seterusnya (kekunci J)" @click="jawapanSeterusnya"><Ikon nama="langkah" />Seterusnya</button>
+        <button class="tbtn one-only" title="Sembunyi semula semua jawapan" aria-label="Sembunyi semula semua jawapan" @click="sembunyiSemua"><Ikon nama="ulang" /></button>
         <a class="tbtn" target="_blank" rel="noopener" :href="`${PDF}#page=${dok.halaman[0]}`" title="Buka PDF dalam tab baharu">Tab baharu</a>
-        <button id="pdfClose" ref="tutupBtn" class="tbtn" aria-label="Tutup" @click="tutup"><span class="pdfv-lbl">Tutup</span> ✕</button>
+        <button id="pdfClose" ref="tutupBtn" class="tbtn" aria-label="Tutup" @click="tutup"><span class="pdfv-lbl">Tutup</span><Ikon nama="tutup" /></button>
       </div>
     </div>
     <div ref="badan" class="pdfv-body" @scroll.passive="jejak">

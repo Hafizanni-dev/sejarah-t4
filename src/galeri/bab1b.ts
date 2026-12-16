@@ -273,11 +273,11 @@ SC.b1kewangan=function(opt,K){
       K.say(st.sumber==='cukai'?'Cukai dikutip oleh <b>Syahbandar</b> (pelabuhan) dan <b>pembesar</b> (kawasan pegangan).':st.sumber==='ufti'?'<b>Ufti</b> dihantar oleh wilayah taklukan dan naungan.':'Hasil <b>urusan perdagangan</b> masuk ke perbendaharaan.');}
     paint();}
   const segS=K.seg([['semua','Semua'],['perdagangan','Perdagangan'],['cukai','Cukai'],['ufti','Ufti']],'semua',v=>setOpt({sumber:v}));
-  const pz=K.toggle('⏸ Jeda',false,v=>{st.paused=v;pz.textContent=v?'▶ Main':'⏸ Jeda';});
+  const pz=K.toggle('⏸ Jeda',false,v=>{st.paused=v;pz.textContent=v?'Main':'Jeda';});
   paintStock();setInfo(INFO.intro);
   return {setOpt,step,challenge,
     random(){closeQuest();if(st.k){st.k=0;K.stepLabel();}hit(K.pick(Object.keys(nodes)));},
-    reset(){closeQuest();st.stock=6;st.paused=false;pz.setAttribute('aria-pressed','false');pz.textContent='⏸ Jeda';setOpt({sumber:'semua'});},
+    reset(){closeQuest();st.stock=6;st.paused=false;pz.setAttribute('aria-pressed','false');pz.textContent='Jeda';setOpt({sumber:'semua'});},
     dispose(){st.alive=false;cancelAnimationFrame(st.raf);}};
 };
 
@@ -625,15 +625,15 @@ SC.b1waadat=function(opt,K){
     const mak=K.el('div',{class:'gb-out c-hijau',html:'💡 <b>Maksudnya:</b> raja memerlukan sokongan rakyat yang taat setia. Tanpa rakyat, kerajaan tidak dapat bertahan; rakyat pula memerlukan raja yang menaungi mereka.'});
     const bs=K.el('div',{class:'gb-btns'});
     const tb=K.el('button',{type:'button',class:'gb-b c-merah','aria-pressed':'false',text:'🪓 Cabut akar (tanpa rakyat)'});
-    tb.textContent='✂️ Cabut akar (tanpa rakyat)';
+    tb.textContent='Cabut akar (tanpa rakyat)';
     tb.onclick=()=>setFall(!st.fall);bs.append(tb);
     wrap.append(svg,bs,quote,mak);
     function paintRoots(){rootEls.forEach((g,i)=>g.classList.toggle('off',st.fall||i>=st.roots));grow.style.transform=`scale(${.55+.45*st.roots/6})`;}
-    function setFall(v){st.fall=v;tb.setAttribute('aria-pressed',v);tb.textContent=v?'🌳 Tanam semula akar':'✂️ Cabut akar (tanpa rakyat)';paintRoots();
+    function setFall(v){st.fall=v;tb.setAttribute('aria-pressed',v);tb.textContent=v?'Tanam semula akar':'Cabut akar (tanpa rakyat)';paintRoots();
       if(v){setTimeout(()=>{if(st.fall&&tree.isConnected){tree.classList.add('fall');boom.style.opacity=1;quote.classList.add('hl');}},K.reduce?0:450);
         K.say('Tanpa akar, <b>pohon tidak dapat berdiri</b>. Begitulah raja tanpa rakyat.','no');}
       else{tree.classList.remove('fall');boom.style.opacity=0;quote.classList.remove('hl');K.say('Akar yang kukuh membolehkan pohon berdiri teguh.','yes');}}
-    api.step=()=>{if(st.fall){st.fall=false;tree.classList.remove('fall');boom.style.opacity=0;tb.setAttribute('aria-pressed','false');tb.textContent='✂️ Cabut akar (tanpa rakyat)';}
+    api.step=()=>{if(st.fall){st.fall=false;tree.classList.remove('fall');boom.style.opacity=0;tb.setAttribute('aria-pressed','false');tb.textContent='Cabut akar (tanpa rakyat)';}
       if(st.k>=7){st.k=0;st.roots=6;paintRoots();quote.classList.remove('hl');K.stepLabel();K.say('Pohon lengkap. Tekan <b>👣 Langkah</b> untuk menanam semula akar satu demi satu.');return;}
       st.k++;quote.classList.remove('hl');
       if(st.k<=6){st.roots=st.k;paintRoots();pulse(rootEls[st.k-1]);K.say(`Akar ${st.k}: <b>${ROOTS[st.k-1][0]}</b>. Pohon semakin teguh!`,'yes');}

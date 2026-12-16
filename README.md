@@ -30,6 +30,7 @@ Dalam PowerShell, jika `npm` disekat oleh "running scripts is disabled", taip `n
 | `src/data` | Soalan, cerita suara, senarai bab |
 | `src/components` | Antara muka (Vue) |
 | `src/composables` | Keadaan kuiz (`useKuiz`) dan suara (`useSuara`) |
+| `src/css` | Gaya; warna, huruf dan rupa aplikasi ditukar dalam `moden.css` |
 | `src/galeri` | Aktiviti galeri (lukisan SVG) |
 | `src/lib` | Kit galeri dan utiliti |
 | `public/slaid` | Slaid |

@@ -4,6 +4,7 @@
 import { computed, nextTick, onBeforeUnmount, reactive, ref } from 'vue'
 import { kurangGerak } from '../lib/util.ts'
 import { useKuiz, type Penilaian } from '../composables/useKuiz.ts'
+import Ikon from './Ikon.vue'
 
 const emit = defineEmits<{ keputusan: [] }>()
 const kuiz = useKuiz()
@@ -238,7 +239,7 @@ const kelasKad = (id: string) => ({
         <span class="tag" :class="{ kbat: q.lv === 'K' }">{{ q.lv === 'K' ? 'KBAT' : 'Sederhana' }}</span>
         <span class="tag tp" title="Tahap Penguasaan (anggaran)">{{ q.tp }}</span>
         <span v-if="q.p" class="tag spm">Gaya SPM {{ q.p === 'K1' ? 'Kertas 1' : 'Kertas 2' }}</span>
-        <button class="tosim" type="button" @click="kuiz.paparAktiviti(q.sc, q.so); kuiz.bukaGaleri()">Galeri: {{ bab.SCENE_NAMES[q.sc] }}</button>
+        <button class="tosim" type="button" @click="kuiz.paparAktiviti(q.sc, q.so); kuiz.bukaGaleri()"><Ikon nama="galeri" />{{ bab.SCENE_NAMES[q.sc] }}</button>
       </div>
       <h2 class="qtext">{{ q.q }}</h2>
       <div class="zones-wrap" :class="'t-' + q.t">
@@ -273,13 +274,13 @@ const kelasKad = (id: string) => ({
       <div ref="bank" class="bank" aria-label="Bank jawapan"><button v-for="id in dalamBank" :key="id" type="button" class="chip" :class="kelasKad(id)" :data-id="id" :aria-pressed="pilih === id">{{ q.c[id] }}</button></div>
       <div class="fb" :class="maklum ? ['show', maklum.kelas] : ''" role="status" aria-live="polite" v-html="maklum?.html ?? ''" />
       <div class="qact">
-        <button id="prevBtn" class="btn" :disabled="!kuiz.adaSebelum.value" @click="kuiz.langkah(-1)">Sebelum</button>
-        <button id="nextBtn" class="btn" :disabled="!kuiz.adaSeterusnya.value" @click="kuiz.langkah(1)">Seterusnya</button>
+        <button id="prevBtn" class="btn" :disabled="!kuiz.adaSebelum.value" aria-label="Soalan sebelum" title="Soalan sebelum" @click="kuiz.langkah(-1)"><Ikon nama="kiri" /></button>
+        <button id="nextBtn" class="btn" :disabled="!kuiz.adaSeterusnya.value" aria-label="Soalan seterusnya" title="Soalan seterusnya" @click="kuiz.langkah(1)"><Ikon nama="kanan" /></button>
         <span class="sp" />
-        <button id="resetQ" class="btn" :hidden="siap" @click="kosongkan">Kosongkan</button>
-        <button id="redoQ" class="btn" :hidden="!adaKunci" @click="semula">Buat semula soalan</button>
+        <button id="resetQ" class="btn senyap" :hidden="siap" aria-label="Kosongkan" title="Kosongkan jawapan soalan ini" @click="kosongkan"><Ikon nama="padam" /><span class="tl">Kosongkan</span></button>
+        <button id="redoQ" class="btn senyap" :hidden="!adaKunci" aria-label="Buat semula soalan" title="Buat semula soalan ini" @click="semula"><Ikon nama="ulang" /><span class="tl">Buat semula soalan</span></button>
         <button id="checkBtn" class="btn primary" :disabled="siap" @click="semak">Semak</button>
-        <button id="submitBtn" class="btn gold" @click="hantar">Hantar semua</button>
+        <button id="submitBtn" class="btn gold" aria-label="Hantar semua" @click="hantar"><span>Hantar<span class="tl"> semua</span></span></button>
       </div>
     </div>
   </article>

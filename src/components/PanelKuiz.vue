@@ -4,6 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { META } from '../data/meta.ts'
 import { useKuiz } from '../composables/useKuiz.ts'
 import KadSoalan from './KadSoalan.vue'
+import Ikon from './Ikon.vue'
 import { ADA_MODUL } from '../lib/util.ts'
 
 defineEmits<{ keputusan: []; modul: [ch: number | string] }>()
@@ -28,6 +29,7 @@ const TAPISAN = [
 ] as const
 
 watch(bukaan, () => { if (panel.value) panel.value.scrollTop = 0 })
+const bilTapis = computed(() => TAPISAN.filter(t => S[t.medan] !== 'all').length)
 const pemerhati = new ResizeObserver(() => { pendek.value = (panel.value?.clientHeight ?? 999) < 620 })
 onMounted(() => pemerhati.observe(panel.value!))
 onBeforeUnmount(() => pemerhati.disconnect())
@@ -38,16 +40,18 @@ onBeforeUnmount(() => pemerhati.disconnect())
     <div class="qhead">
       <div class="qbar">
         <button id="navToggle" type="button" class="qpos" :aria-expanded="navBuka" aria-controls="navgrid" title="Tunjuk semua soalan" @click="navBuka = !navBuka">
-          <span class="qpos-n"><b>Soalan {{ S.cur + 1 }}</b><small> / {{ bab.soalan.length }}{{ kumpulanSemasa ? ' · ' + kumpulanSemasa.label : '' }}</small></span><span class="qpos-c" aria-hidden="true">▾</span>
+          <span class="qpos-n"><b>Soalan {{ S.cur + 1 }}</b><small> / {{ bab.soalan.length }}{{ kumpulanSemasa ? ' · ' + kumpulanSemasa.label : '' }}</small></span><span class="qpos-c" aria-hidden="true"><Ikon nama="bawah" /></span>
         </button>
-        <div class="fsels">
-          <label v-for="t in TAPISAN" :key="t.medan" class="fsel">
-            <select :aria-label="t.label" :class="{ on: S[t.medan] !== 'all' }" :value="S[t.medan]" @change="kuiz.tapis(t.medan, ($event.target as HTMLSelectElement).value)">
-              <option v-for="[v, l] in t.pilihan" :key="v" :value="v">{{ l }}</option>
-            </select>
-          </label>
-        </div>
-        <button type="button" class="tbtn info-btn" :aria-expanded="infoBuka" aria-controls="pbd" title="Info Modul &amp; DSKP" @click="infoBuka = !infoBuka">ℹ<span class="tl"> Info</span></button>
+        <button type="button" class="tbtn tapis-btn" :class="{ on: bilTapis }" :aria-expanded="navBuka" aria-controls="navgrid" title="Tapis soalan mengikut subtopik, tahap atau TP" @click="navBuka = !navBuka"><Ikon nama="tapis" /><span class="tl">Tapis</span><b v-if="bilTapis">{{ bilTapis }}</b></button>
+        <button type="button" class="tbtn info-btn" :aria-expanded="infoBuka" aria-controls="pbd" title="Info Modul &amp; DSKP" @click="infoBuka = !infoBuka"><Ikon nama="info" /><span class="tl">Info</span></button>
+      </div>
+      <div class="fsels" :hidden="!navBuka">
+        <label v-for="t in TAPISAN" :key="t.medan" class="fsel">
+          <select :aria-label="t.label" :class="{ on: S[t.medan] !== 'all' }" :value="S[t.medan]" @change="kuiz.tapis(t.medan, ($event.target as HTMLSelectElement).value)">
+            <option v-for="[v, l] in t.pilihan" :key="v" :value="v">{{ l }}</option>
+          </select>
+        </label>
+        <button v-if="bilTapis" type="button" class="tbtn" @click="kuiz.tapisSemua()">Buang tapisan</button>
       </div>
       <div id="navgrid" class="navgrid" :class="{ open: navBuka }">
         <template v-for="g in bab.kumpulan" :key="g.mula">

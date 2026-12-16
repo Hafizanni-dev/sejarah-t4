@@ -29,7 +29,8 @@ function semula() { tutup(); kuiz.mulaSemula() }
 watch(modal, async m => {
   if (m === 'tutup') return
   await nextTick()
-  kotak.value?.querySelector<HTMLElement>('[data-fokus]')?.focus()
+  kotak.value?.querySelector<HTMLElement>('[data-fokus]')?.focus({ preventScroll: true })
+  if (kotak.value) kotak.value.scrollTop = 0
 })
 const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') tutup() }
 onMounted(() => addEventListener('keydown', esc))
@@ -50,8 +51,9 @@ onBeforeUnmount(() => removeEventListener('keydown', esc))
       <template v-else-if="modal === 'keputusan'">
         <h2 id="mTitle">{{ belum.length ? 'Keputusan penghantaran' : 'Tahniah, semua betul!' }}</h2>
         <p style="margin:0;color:var(--muted)">Penghantaran ke-{{ S.subs || 1 }}. Jawapan betul kekal dikunci, jawapan salah telah dikembalikan ke bank.</p>
-        <div class="mbig">{{ bilBetul }}<small> / {{ Q.length }}</small></div>
-        <div class="mgrid"><div v-for="b in baris" :key="b.label">{{ b.label }}<b>{{ b.betul }} / {{ b.jumlah }}</b></div></div>
+        <div class="mbig">{{ bilBetul }}<small> / {{ Q.length }} betul</small></div>
+        <div class="songket" aria-hidden="true"><i v-for="(_, i) in Q" :key="i" :class="{ ok: S.done[i] }" /></div>
+        <div class="mgrid"><div v-for="b in baris" :key="b.label"><span>{{ b.label }}</span><b>{{ b.betul }} / {{ b.jumlah }}</b><i aria-hidden="true"><u :style="{ width: 100 * b.betul / b.jumlah + '%' }" /></i></div></div>
         <template v-if="belum.length">
           <div style="font-size:.9rem">Soalan yang perlu dibuat semula:</div>
           <div class="mlist"><button v-for="i in belum" :key="i" @click="pergi(i)">{{ i + 1 }}</button></div>

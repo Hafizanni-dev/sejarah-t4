@@ -57,6 +57,12 @@ function sv(tag: string, p?: Sifat, ...anak: Anak[]): SVGElement {
   return tambah(e, anak)
 }
 
+/* Butang dan kapsyen menggunakan teks biasa. Emoji dalam lukisan aktiviti dikekalkan. */
+const GAMBAR = '(?:\\p{Extended_Pictographic}\\uFE0F?(?:\\u200D\\p{Extended_Pictographic}\\uFE0F?)*)'
+const DI_DEPAN = new RegExp('^\\s*' + GAMBAR + '\\s*', 'u')
+const NAMA_BUTANG = /(?:👣|🔀|✅|🎯)\s*(?=Langkah|Kocok|Semak|\.)/gu
+export const tanpaGambar = (t: string) => t.replace(DI_DEPAN, '').replace(NAMA_BUTANG, '')
+
 export function binaKit(E: ElemenKit, cangkuk: CangkukKit) {
   const { root, stage, tanya, fx, kawalan } = E
   const reduce = kurangGerak
@@ -84,7 +90,7 @@ export function binaKit(E: ElemenKit, cangkuk: CangkukKit) {
 
   /* ---------- kawalan ---------- */
   function btn(label: string, fn: () => void, cls = '', t: HTMLElement = kawalan) {
-    const b = el('button', { class: ('pill ' + cls).trim(), type: 'button', html: label }) as HTMLButtonElement
+    const b = el('button', { class: ('pill ' + cls).trim(), type: 'button', html: tanpaGambar(label) }) as HTMLButtonElement
     b.onclick = fn; t.append(b); return b
   }
   function seg(opts: [string, string][], val: string, fn: (v: string) => void, t: HTMLElement = kawalan) {
@@ -102,7 +108,7 @@ export function binaKit(E: ElemenKit, cangkuk: CangkukKit) {
 
   /* ---------- maskot & ganjaran ---------- */
   function say(html: string, mood?: 'yes' | 'no') {
-    cangkuk.kapsyen(html || '')
+    cangkuk.kapsyen(tanpaGambar(html || ''))
     if (mood) { E.maskot.classList.remove('hop', 'shake'); void E.maskot.getBoundingClientRect(); E.maskot.classList.add(mood === 'no' ? 'shake' : 'hop') }
   }
   function star(n = 1) {
@@ -118,7 +124,7 @@ export function binaKit(E: ElemenKit, cangkuk: CangkukKit) {
   }
   function celebrate() {
     if (reduce) return
-    const warna = ['#F2802E', '#21A35B', '#2F80ED', '#8C5BE8', '#E8384F', '#F5C33B']
+    const warna = ['#8E1730', '#C23A55', '#F0B63C', '#FFD980', '#E7A3B0', '#B97A0A']
     for (let i = 0; i < 46; i++) {
       const c = el('i')
       c.style.left = (Math.random() * 100) + '%'; c.style.background = pick(warna)
@@ -138,7 +144,7 @@ export function binaKit(E: ElemenKit, cangkuk: CangkukKit) {
     const fbk = el('div', { class: 'fbk' }), acts = el('div', { class: 'acts' }), pilihan = el('div', { class: 'mk-choices' })
     const tindakan = (betul: boolean) => {
       acts.replaceChildren()
-      if (!betul && o.onReveal) acts.append(el('button', { type: 'button', text: '👣 Lihat penerangan', on: { click: () => { closeAsk(); o.onReveal!() } } }))
+      if (!betul && o.onReveal) acts.append(el('button', { type: 'button', text: 'Lihat penerangan', on: { click: () => { closeAsk(); o.onReveal!() } } }))
       if (o.next) acts.append(el('button', { type: 'button', class: 'go', text: 'Soalan lain ➜', on: { click: () => o.next!() } }))
       acts.append(el('button', { type: 'button', text: 'Tutup', on: { click: closeAsk } }))
     }
@@ -166,7 +172,7 @@ export function binaKit(E: ElemenKit, cangkuk: CangkukKit) {
       pilihan.append(b)
     })
     tanya.replaceChildren(el('div', { class: 'mk-askc', role: 'dialog', 'aria-label': 'Cuba sendiri' },
-      el('div', { class: 'hd' }, '✏️ Cuba sendiri', el('button', { class: 'x', type: 'button', 'aria-label': 'Tutup', text: '✕', on: { click: closeAsk } })),
+      el('div', { class: 'hd' }, 'Cuba sendiri', el('button', { class: 'x', type: 'button', 'aria-label': 'Tutup', text: '✕', on: { click: closeAsk } })),
       el('div', { class: 'q', html: o.q }), pilihan, fbk, acts))
     tanya.hidden = false
     say(o.sayQ || 'Pilih jawapan yang betul.', 'yes')
@@ -176,7 +182,7 @@ export function binaKit(E: ElemenKit, cangkuk: CangkukKit) {
   return {
     root, stage, ctl: kawalan, reduce, PRAISE, STOP, rand, pick, shuffle, el, sv,
     wait, tween, run, cancel, seg, btn, toggle, say, star, celebrate, ask, closeAsk,
-    stepLabel: (t?: string) => cangkuk.labelLangkah(t || '👣 Langkah'),
+    stepLabel: (t?: string) => cangkuk.labelLangkah(tanpaGambar(t || 'Langkah')),
   }
 }
 export type Kit = ReturnType<typeof binaKit>

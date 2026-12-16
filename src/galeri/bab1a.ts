@@ -291,7 +291,7 @@ SC.b1peta=function(opt,K){const {el}=K,S=K.sv;
   /* ---- panel sisi ---- */
   const tabs=el('div',{class:'g1-tabs',role:'group','aria-label':'Panel maklumat'}),sb=el('div',{class:'g1-sbody','aria-live':'polite'});side.append(tabs,sb);
   const TB={};[['tempat','📍 Tempat'],['maksud','📖 Maksud'],['kelebihan','⭐ Kelebihan']].forEach(([k,l])=>{const b=el('button',{type:'button',class:'g1-tab','aria-pressed':'false',html:l});b.onclick=()=>{st.tab=k;renderSide(true);};TB[k]=b;tabs.append(b);});
-  const setLapis=K.seg([['semua','Semua'],['taklukan','🔴 Taklukan'],['naungan','🟡 Naungan']],st.lapis,v=>{st.lapis=v;paint();sayLapis();});
+  const setLapis=K.seg([['semua','Semua'],['taklukan','<i class="titik"></i>Taklukan'],['naungan','<i class="titik emas"></i>Naungan']],st.lapis,v=>{st.lapis=v;paint();sayLapis();});
   const gameBtn=K.btn('🎯 Uji peta buta',()=>{st.game?gameEnd(true):gameStart();});
 
   function chipFor(k){const p=PLK[k],T=TY[p.t];const b=el('button',{type:'button',class:'g1-chip'+(st.sel===k?' on':''),style:cv(T.c),text:p.n});b.onclick=()=>selPl(k);return b;}
@@ -338,7 +338,7 @@ SC.b1peta=function(opt,K){const {el}=K,S=K.sv;
       K.run(async()=>{await K.wait(1300);if(st.game!==g)return;g.i++;gameAsk();});}
     else{g.miss++;p.g.classList.remove('no');void p.g.getBoundingClientRect();p.g.classList.add('no','peek');setTimeout(()=>p.g.classList.remove('peek'),1500);
       K.say(`Itu <b>${p.n}</b>. ${g.miss>=2?'<b>Petunjuk:</b> '+q.h:'Cuba lagi.'}`,'no');}}
-  function gameEnd(quit){const g=st.game;st.game=null;gameBtn.innerHTML='🎯 Uji peta buta';PL.forEach(p=>p.g.classList.remove('found','peek'));paint();renderSide(true);
+  function gameEnd(quit){const g=st.game;st.game=null;gameBtn.innerHTML='Uji peta buta';PL.forEach(p=>p.g.classList.remove('found','peek'));paint();renderSide(true);
     if(quit||!g){K.say('Uji peta ditamatkan.');return;}
     if(g.score>=4){K.celebrate();K.star(1);K.say(`<b>${K.pick(K.PRAISE)}</b> Markah ${g.score}/${g.qs.length} pada percubaan pertama. +1 bintang`,'yes');}
     else K.say(`Markah ${g.score}/${g.qs.length} pada percubaan pertama. Kaji peta sekali lagi, kemudian cuba semula 🎯.`,'no');}

@@ -53,10 +53,6 @@
   .qact{flex-wrap:nowrap;gap:.3rem;margin-top:.4rem}
   .qact .btn{min-height:44px;padding:.3rem .6rem;font-size:.88rem;flex:none;white-space:nowrap}
   .qact .sp{display:none}
-  #prevBtn,#nextBtn,#resetQ{font-size:0;width:44px;padding:0;justify-content:center}
-  #prevBtn::before{content:"◀";font-size:1rem}
-  #nextBtn::before{content:"▶";font-size:1rem}
-  #resetQ::before{content:"↺";font-size:1.25rem;font-weight:700}
   .qact #checkBtn,.qact #redoQ{flex:1 1 auto}
   .qact #redoQ{font-size:.8rem;white-space:normal;line-height:1.15}
   .qact #submitBtn{flex:none;margin-left:0;padding:.3rem .55rem}
