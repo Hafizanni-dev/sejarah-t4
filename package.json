@@ -1,0 +1,24 @@
+{
+  "name": "sejarah-t4-vue",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "semak": "node alat/semak-soalan.ts && vue-tsc --noEmit",
+    "build": "npm run semak && vite build",
+    "build:awam": "npm run semak && vite build --mode awam",
+    "preview": "vite preview --open"
+  },
+  "dependencies": {
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vue-tsc": "^3.4.2"
+  }
+}

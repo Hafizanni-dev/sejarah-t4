@@ -1,0 +1,5 @@
+/* Tambahan bagi versi Vue sahaja. */
+#app{height:100%}
+/* suara galeri */
+.pill.tay.on{background:var(--sj-merah);color:#fff}
+.mk-say.cakap{outline:3px solid var(--sj-emas);outline-offset:3px;border-radius:8px}

@@ -1,0 +1,29 @@
+/* ================= SEJARAH TINGKATAN 4: TEMA WARISAN (merah marun, emas, kertas lama) =================
+   Ditindih di atas style.css + galeri.css (kit galeri 2D yang sama dengan Makmal Matematik).
+   Warna aktiviti: --sj-merah (pemerintah / sultan), --sj-emas (pembesar), --sj-hijau (rakyat / wilayah),
+   --sj-biru (laut / undang-undang laut), --sj-ungu (agama / adat). */
+:root{
+  --sj-merah:#9B1B30; --sj-emas:#B7832F; --sj-hijau:#2E7D4F; --sj-biru:#1F6FA8; --sj-ungu:#6B4BA8; --sj-coklat:#7A4E2D;
+  --sj-merah-s:#F8E1E4; --sj-emas-s:#F8EBD3; --sj-hijau-s:#DFF1E6; --sj-biru-s:#DDEBF7; --sj-ungu-s:#ECE5F8; --sj-coklat-s:#F1E6DA;
+  --pv-ribu:#9B1B30; --pv-ratus:#1F6FA8; --pv-puluh:#2E7D4F; --pv-sa:#B7832F;
+  --pv-ribu-s:#F8E1E4; --pv-ratus-s:#DDEBF7; --pv-puluh-s:#DFF1E6; --pv-sa-s:#F8EBD3;
+  --op-add:#2E7D4F; --op-sub:#9B1B30; --op-mul:#1F6FA8; --op-div:#6B4BA8;
+  --foil:#C8962E; --foil-soft:#F8EBD3;
+  --accent:#9B1B30; --accent-soft:#F8E1E4;
+  --paper:#FFFBF2; --paper-line:rgba(155,27,48,.08);
+}
+:root[data-theme="dark"]{
+  --sj-merah:#FF8396; --sj-emas:#E9B866; --sj-hijau:#6FD39A; --sj-biru:#72B8F0; --sj-ungu:#BBA1FF; --sj-coklat:#D9A77C;
+  --sj-merah-s:#3F1720; --sj-emas-s:#3B2C14; --sj-hijau-s:#163B26; --sj-biru-s:#15304A; --sj-ungu-s:#2A2144; --sj-coklat-s:#352619;
+  --pv-ribu:#FF8396; --pv-ratus:#72B8F0; --pv-puluh:#6FD39A; --pv-sa:#E9B866;
+  --pv-ribu-s:#3F1720; --pv-ratus-s:#15304A; --pv-puluh-s:#163B26; --pv-sa-s:#3B2C14;
+  --op-add:#6FD39A; --op-sub:#FF8396; --op-mul:#72B8F0; --op-div:#BBA1FF;
+  --accent:#FF8396; --accent-soft:#3F1720;
+  --paper:#17141A; --paper-line:rgba(255,131,150,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --sj-merah:#FF8396; --sj-emas:#E9B866; --sj-hijau:#6FD39A; --sj-biru:#72B8F0; --sj-ungu:#BBA1FF; --sj-coklat:#D9A77C;
+  --sj-merah-s:#3F1720; --sj-emas-s:#3B2C14; --sj-hijau-s:#163B26; --sj-biru-s:#15304A; --sj-ungu-s:#2A2144; --sj-coklat-s:#352619;
+  --accent:#FF8396; --accent-soft:#3F1720; --paper:#17141A;}}
+.brand h1 .mt{background:linear-gradient(90deg,var(--sj-merah),var(--sj-emas))}
+.mk-owl{filter:drop-shadow(0 2px 0 rgba(0,0,0,.12))}

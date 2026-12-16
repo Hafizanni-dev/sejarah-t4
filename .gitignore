@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Imbasan buku teks dan Modul PBD (hak cipta penerbit) – jangan terbitkan
+public/pdf/
+# Jawapan Modul PBD – simpan pada komputer sendiri sahaja
+src/data/jawapan[0-9]*.ts
